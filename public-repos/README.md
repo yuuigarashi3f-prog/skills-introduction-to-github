@@ -4,5 +4,6 @@
 | --- | --- |
 | [01-genomics-public-repos.md](./01-genomics-public-repos.md) | ゲノム学で使える公開リポジトリ 3 選（SeqKit・fastp・ggplot2）の読み方ガイド |
 | [02-seqkit-handson.md](./02-seqkit-handson.md) | SeqKit を Windows + GitHub Desktop で動かす入門手順（let-7 を探す） |
+| [03-tool-install-pattern.md](./03-tool-install-pattern.md) | 公開リポジトリからツールを導入するときの共通手順（版の選び方、tar の読み方、WSL・conda への見通し） |
 
-おすすめの順番: 01 を読む → 02 を手を動かしながら進める。
+おすすめの順番: 01 を読む → 02 を手を動かしながら進める → 03 で流れをふり返る（別のツールを入れるときにも 03 を見る）。
