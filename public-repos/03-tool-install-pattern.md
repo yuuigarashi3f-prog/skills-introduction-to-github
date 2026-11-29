@@ -178,6 +178,67 @@ fastp など多くのバイオインフォマティクスのツールも `.fq.gz
 
 ---
 
+## 9. コマンドの構造の読み方
+
+題材:
+
+```powershell
+.\seqkit.exe stats hairpin.fa.gz Illimina1.8.fq.gz
+```
+
+> ファイル名に注意: SeqKit の練習データは `Illimina1.8.fq.gz` という名前です（Illu**mi**na ではなく Illi**mi**na。作者のつづりのまま）。
+> `Illumina1.8.fq.gz` と打つと「ファイルが見つからない」というエラーになります。`dir` で表示された名前をコピーして使うのが確実です。
+
+### 全体は 3 部構成
+
+| 部分 | 役割 | たとえると |
+| --- | --- | --- |
+| `.\seqkit.exe` | **道具の名前**（どのプログラムを使うか） | 包丁 |
+| `stats` | **何をするか**（サブコマンド） | 「切る」「むく」などの作業 |
+| `hairpin.fa.gz Illimina1.8.fq.gz` | **何に対してか**（材料となるファイル。スペースで区切って複数並べられる） | 野菜 |
+
+この 3 つが**それぞれ独立している**のが、コマンドの基本の形です。
+
+- `stats` を `grep` に変えれば、**同じデータに別の仕事**をさせられる。
+- ファイル名を変えれば、**同じ仕事を別のデータ**にさせられる。
+
+### 道具と材料は別物
+`seqkit.exe` の中に `hairpin.fa.gz` などのファイルが入っているわけではありません。
+`seqkit.exe` は**道具だけ**が入ったファイルで、データは作業フォルダに別に置いてあります。
+コマンドは「この道具で、この作業を、このファイルに対してやって」と**その場で組み合わせて**頼むものです。だから、自分の研究のデータを同じフォルダに置けば、同じ道具でそのまま解析できます。
+
+### `.\` の意味
+
+| 記号 | 意味 |
+| --- | --- |
+| `.` | **今いるフォルダ** |
+| `\` | フォルダの**階層の区切り**（`C:\Users\yuu` の `\` と同じ） |
+| `.\` | 合わせて「**今いるフォルダの中の**」 |
+| `..` | **一つ上のフォルダ**。`cd ..` と打つと一つ上に戻れる |
+
+### 実行ファイルには `.\` が必要、データファイルには不要
+- **実行ファイル（`seqkit.exe`）**: PowerShell は、名前だけを打たれると**あらかじめ登録された置き場（環境変数 `Path` に書かれたフォルダ）だけ**を探し、今いるフォルダは探しません。だから `.\` を付けて場所をはっきり示す必要があります [11]。
+  - これは**安全のための仕様**です。もし今いるフォルダも勝手に探すと、ダウンロードしてきたフォルダに いつも使うコマンドと同じ名前（例: `git.exe`）の悪意あるプログラムが紛れていた場合に、いつものコマンドのつもりでうっかり実行してしまうおそれがあるからです [11]。
+- **データファイル（`hairpin.fa.gz` など）**: こちらは PowerShell ではなく seqkit が開くファイルで、名前だけ書けば**今いるフォルダから**探されます。`.\` は要りません（付けても動きます）。
+
+つまり、**`.\` が必須なのは「プログラムを動かすとき」だけ**です。
+
+### `stats` は「数えて要約する」仕事
+`stats` は **statistics（統計）** の略で、本数・長さの合計・最小・平均・最大などを**数えて 1 行にまとめる**仕事です。
+配列そのものを表示する命令ではありません。配列を見たいときは `head`（先頭の数本を表示）や `seq` を使います（[02 の手順書](./02-seqkit-handson.md) の ④）。
+
+### 使える「作業」の一覧を見る
+
+```powershell
+.\seqkit.exe --help
+```
+
+`--help` を付けると、サブコマンド（`stats`、`grep`、`seq` など）の一覧と短い説明が表示されます。
+さらに `.\seqkit.exe stats --help` のように**サブコマンドの後ろ**に付けると、その作業で使えるオプションの説明が出ます [1]。
+知らないツールに出会ったら、まず `--help` を見るのが近道です。
+
+---
+
 ## 考察: この先の見通し（WSL と conda）
 
 今回の「Releases から exe を落として tar で展開する」方法は、**Windows 用の実行ファイルが配布されているツール**でしか使えません。
@@ -205,6 +266,7 @@ fastp など多くのバイオインフォマティクスのツールも `.fq.gz
 8. fastp README. https://github.com/OpenGene/fastp/blob/master/README.md （論文: Chen S, et al. *Bioinformatics*. 2018;34(17):i884–i890. https://doi.org/10.1093/bioinformatics/bty560）
 9. Microsoft Learn. How to install Linux on Windows with WSL. https://learn.microsoft.com/windows/wsl/install
 10. Grüning B, Dale R, Sjödin A, et al. Bioconda: sustainable and comprehensive software distribution for the life sciences. *Nat Methods*. 2018;15:475–476. https://doi.org/10.1038/s41592-018-0046-7
+11. Microsoft Learn. about_Command_Precedence（PowerShell）. https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_command_precedence
 
 ### 確認についての注記
 - 5 の `tar -tzf` の結果（`seqkit.exe` 1 個だけ）は、Claude がクラウド環境で同じ v2.14.0 のファイルを一覧表示して確かめました。
