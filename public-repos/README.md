@@ -6,6 +6,7 @@
 | [02-seqkit-handson.md](./02-seqkit-handson.md) | SeqKit を Windows + GitHub Desktop で動かす入門手順（let-7 を探す） |
 | [03-tool-install-pattern.md](./03-tool-install-pattern.md) | 公開リポジトリからツールを導入するときの共通手順（版の選び方、tar の読み方、WSL・conda への見通し） |
 | [04-pandoc-handson.md](./04-pandoc-handson.md) | 分野外のツールを試す: pandoc で進捗報告の Markdown を Word・HTML に変換する（ハッシュ値の確かめ方、ripgrep・FFmpeg の紹介つき） |
-| [samples/04-progress-report.md](./samples/04-progress-report.md) | 04 で使う練習用の進捗報告（数値は架空） |
+| [05-vscode-handson.md](./05-vscode-handson.md) | 定番の開発環境を使う: VS Code で Markdown の編集・Git・ターミナル（pandoc）を 1 つの画面にまとめる（Git for Windows の導入、拡張機能の選び方つき） |
+| [samples/04-progress-report.md](./samples/04-progress-report.md) | 04・05 で使う練習用の進捗報告（数値は架空） |
 
-おすすめの順番: 01 を読む → 02 を手を動かしながら進める → 03 で流れをふり返る（別のツールを入れるときにも 03 を見る）→ 04 で分野外のツールに同じ型を使ってみる。
+おすすめの順番: 01 を読む → 02 を手を動かしながら進める → 03 で流れをふり返る（別のツールを入れるときにも 03 を見る）→ 04 で分野外のツールに同じ型を使ってみる → 05 で、それまでの道具を VS Code の 1 つの画面にまとめる。
